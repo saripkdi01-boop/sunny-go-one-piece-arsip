@@ -1,4 +1,4 @@
-// Arsip One Piece UI/UX v2 — interaksi setoran Usopp, di-upgrade Zoro:
+// Arsip One Piece UI/UX v3 — interaksi setoran Usopp, di-upgrade Zoro:
 // View Transitions, tilt 3D, canvas ombak, cari/sortir, keyboard, tema, progress.
 const $ = (s) => document.querySelector(s);
 const listEl = $("#chapters"), titleEl = $("#title"), metaEl = $("#meta"),
@@ -18,6 +18,24 @@ function updateProgress() {
   $("#read-fill").style.width = chapters.length ? (done / chapters.length * 100) + "%" : "0";
 }
 
+
+// Thumbnail ilustrasi generatif ORISINAL per chapter (motif laut generik, tanpa aset resmi)
+function thumb(c) {
+  const hue = (c.number * 47) % 360, motif = c.number % 4;
+  const shapes = [
+    `<path d="M0 92 Q40 74 80 92 T160 92 T240 92 T320 92 V160 H0Z" fill="hsla(${hue},70%,32%,.85)"/><path d="M0 108 Q40 92 80 108 T160 108 T240 108 T320 108" stroke="hsl(${hue},85%,72%)" stroke-width="4" fill="none"/><circle cx="262" cy="42" r="24" fill="hsl(45,95%,68%)"/>`,
+    `<circle cx="70" cy="48" r="30" fill="hsl(48,95%,72%)"/><circle cx="56" cy="40" r="27" fill="hsl(${hue},55%,22%)"/><path d="M0 118 Q53 98 106 118 T213 118 T320 118 V160 H0Z" fill="hsla(${hue},70%,30%,.9)"/>`,
+    `<path d="M246 160 L256 66 L268 66 L278 160Z" fill="#46301e"/><circle cx="262" cy="52" r="42" fill="hsl(152,55%,32%)"/><circle cx="226" cy="74" r="26" fill="hsl(152,55%,40%)"/><path d="M0 126 Q53 108 106 126 T213 126 T320 126 V160 H0Z" fill="hsla(${hue},70%,30%,.9)"/>`,
+    `<path d="M96 122 L208 122 L188 144 L116 144Z" fill="#5e3a20"/><rect x="149" y="38" width="6" height="86" fill="#3c2818"/><path d="M158 44 L158 118 L206 118Z" fill="#fff3d6"/><path d="M146 56 L146 118 L108 118Z" fill="#ffd68c"/><path d="M0 132 Q53 116 106 132 T213 132 T320 132 V160 H0Z" fill="hsla(${hue},70%,30%,.9)"/>`
+  ][motif];
+  const stars = Array.from({length:14},(_,i)=>`<circle cx="${(c.number*37+i*53)%320}" cy="${(c.number*17+i*29)%70+8}" r="${1+(i%3)*.7}" fill="#fff3c8" opacity=".85"/>`).join("");
+  return `<span class="thumb" aria-hidden="true"><svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice">`+
+    `<defs><linearGradient id="g${c.number}" x1="0" y1="0" x2="1" y2="1">`+
+    `<stop offset="0" stop-color="hsl(${hue},62%,20%)"/><stop offset="1" stop-color="hsl(${(hue+70)%360},65%,36%)"/></linearGradient></defs>`+
+    `<rect width="320" height="160" fill="url(#g${c.number})"/>${stars}${shapes}`+
+    `<text x="16" y="146" font-family="system-ui" font-weight="900" font-size="34" fill="#ffffff" opacity=".92">${c.number}</text></svg></span>`;
+}
+
 function render() {
   const q = searchEl.value.trim().toLowerCase(), read = readSet();
   const rows = chapters
@@ -29,10 +47,10 @@ function render() {
     card.className = "chapter-card" + (read.has(c.number) ? " read" : "");
     card.dataset.number = c.number;
     if (current?.number === c.number) card.setAttribute("aria-current", "true");
-    card.innerHTML = `<span class="num">Chapter ${c.number}</span>` +
+    card.innerHTML = thumb(c) + `<span class="num">Chapter ${c.number}</span>` +
       `<span class="ttl"></span><span class="date">${fmtDate(c.release_date)} · ${c.status}</span>`;
     card.querySelector(".ttl").textContent = c.title;
-    card.onclick = () => showDetail(c, true);
+    card.onclick = () => { if (!reduced) { card.classList.remove('flip'); void card.offsetWidth; card.classList.add('flip'); } showDetail(c, true); };
     if (!reduced && matchMedia("(hover: hover)").matches) {
       card.onpointermove = (e) => {
         const r = card.getBoundingClientRect();
@@ -146,6 +164,45 @@ alarm.onclick = async () => {
   else alarm.textContent = "Izin notifikasi ditolak";
 };
 
+
+// Marquee judul chapter (diisi setelah data termuat)
+function fillMarquee() {
+  const track = $("#marquee-track"); if (!track) return;
+  const items = chapters.map((c) => `<span><b>${c.number}</b> ${c.title.replace(/</g,"&lt;")}</span>`).join("<span>⚓</span>");
+  track.innerHTML = items + "<span>⚓</span>" + items + "<span>⚓</span>";
+}
+// Statistik count-up
+(function countUp() {
+  document.querySelectorAll("[data-count]").forEach((el) => {
+    const target = +el.dataset.count;
+    if (reduced) { el.textContent = target; return; }
+    const t0 = performance.now();
+    const tick = (now) => { const p = Math.min(1, (now - t0) / 1400);
+      el.textContent = Math.round(target * (1 - (1 - p) ** 3));
+      if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+})();
+// Parallax hero mengikuti mouse/sentuh + scroll
+(function parallax() {
+  const hero = document.querySelector(".hero"); if (!hero || reduced) return;
+  hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5).toFixed(3));
+    hero.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5).toFixed(3));
+  });
+  addEventListener("scroll", () => hero.style.setProperty("--py",
+    Math.max(-.5, Math.min(.5, scrollY / 900)).toFixed(3)), { passive: true });
+})();
+// Tombol suara video motion graphic
+(function sound() {
+  const v = $("#motion"), b = $("#sound"); if (!v || !b) return;
+  if (reduced) { v.removeAttribute("autoplay"); v.pause(); }
+  b.onclick = () => { v.muted = !v.muted; if (!v.muted) v.play();
+    b.textContent = v.muted ? "🔊 Suara" : "🔇 Bisukan";
+    b.setAttribute("aria-pressed", String(!v.muted)); };
+})();
+
 async function load() {
   listEl.innerHTML = Array.from({ length: 6 }, () => '<li><div class="skeleton"></div></li>').join("");
   try {
@@ -153,7 +210,7 @@ async function load() {
     const data = embedded ? JSON.parse(embedded.textContent)
       : await (await fetch("data.json")).json();
     chapters = data.chapters;
-    render();
+    render(); fillMarquee();
     if (chapters.length) applyDetail(chapters[chapters.length - 1]);
   } catch (e) {
     listEl.replaceChildren(); $("#load-error").hidden = false;

@@ -10,15 +10,61 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("op-arsip-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <svg viewBox="0 0 120 120" class="intro-logo"><circle cx="60" cy="52" r="30" fill="#ffcd50"/><g stroke="#ffcd50" stroke-width="6" stroke-linecap="round"><path d="M60 6v12M60 86v12M14 52h12M94 52h12M28 20l8 8M84 76l8 8M92 20l-8 8M36 76l-8 8"/></g><path d="M28 96c10-8 20 6 32-2s22 6 32-2" stroke="#40e0c4" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+  <p>SUNNY-GO</p>
+</div>
 <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 <header class="hero">
   <canvas id="waves" aria-hidden="true"></canvas>
+  <!-- Ilustrasi hero ORISINAL kru Sunny-go: laut, kapal layar, pohon raksasa generik.
+       Tanpa karakter/logo/panel resmi. Berlapis + parallax. -->
+  <svg class="hero-scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="layer layer-sky">
+      <circle class="tw" cx="120" cy="70" r="3"/><circle class="tw d1" cx="300" cy="44" r="2.4"/>
+      <circle class="tw d2" cx="520" cy="88" r="3"/><circle class="tw d3" cx="760" cy="40" r="2.2"/>
+      <circle class="tw d1" cx="980" cy="76" r="3"/><circle class="tw d2" cx="1100" cy="36" r="2.4"/>
+      <path class="shoot" d="M180 60 L330 130" stroke="#fffbe6" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="1010" cy="110" r="44" fill="#ffe9a8" opacity=".9"/>
+      <circle cx="990" cy="98" r="40" fill="var(--bg)" opacity=".55"/>
+    </g>
+    <g class="layer layer-tree">
+      <path d="M1030 520 L1046 300 L1074 300 L1090 520 Z" fill="#46301e"/>
+      <circle cx="1060" cy="250" r="105" fill="#186e50" opacity=".92"/>
+      <circle cx="975" cy="300" r="66" fill="#1d8560" opacity=".9"/>
+      <circle cx="1145" cy="300" r="66" fill="#145c42" opacity=".9"/>
+      <circle cx="1020" cy="195" r="60" fill="#23966c" opacity=".85"/>
+    </g>
+    <g class="layer layer-ship">
+      <g class="ship-bob">
+        <path d="M250 452 L470 452 L428 496 L292 496 Z" fill="#5e3a20"/>
+        <rect x="240" y="440" width="240" height="14" rx="6" fill="#8c5a30"/>
+        <rect x="354" y="268" width="9" height="176" fill="#3c2818"/>
+        <path d="M368 276 L368 436 L462 436 Z" fill="#fff3d6"/>
+        <path d="M350 292 L350 436 L278 436 Z" fill="#ffd68c"/>
+        <path d="M358 268 L414 282 L358 298 Z" fill="#ff7850"/>
+        <circle cx="358" cy="392" r="27" fill="#ffcd50"/>
+        <path d="M338 388c7-6 13 4 20-1s13 4 20-1M338 402c7-6 13 4 20-1s13 4 20-1" stroke="#075e54" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g class="layer layer-sea">
+      <path class="sea s1" d="M0 470 Q150 440 300 470 T600 470 T900 470 T1200 470 V520 H0 Z" fill="#0a5a5f" opacity=".55"/>
+      <path class="sea s2" d="M0 492 Q150 464 300 492 T600 492 T900 492 T1200 492 V520 H0 Z" fill="#08466e" opacity=".65"/>
+      <path class="sea-line" d="M0 470 Q150 440 300 470 T600 470 T900 470 T1200 470" fill="none" stroke="#40e0c4" stroke-width="3" opacity=".8"/>
+    </g>
+  </svg>
   <div class="hero-inner">
-    <p class="eyebrow">Sunny-go · Project bersama kru · UI/UX v2</p>
-    <h1>Arsip<br><span>One Piece</span></h1>
+    <p class="eyebrow">Sunny-go · Project bersama kru · UI/UX v3 · motion &amp; video</p>
+    <h1 class="words"><span>Arsip</span><br><span class="grad">One</span> <span class="grad">Piece</span></h1>
     <p class="sub"><span class="badge">Arc Elbaph</span> 10 chapter terakhir · versi komik (arsip chapter)</p>
     <p class="note">Hanya metadata + ringkasan orisinal buatan kru. Tanpa panel, dialog, sampul, atau aset resmi.
     Baca resmi di <a href="https://mangaplus.shueisha.co.jp/titles/100020" target="_blank" rel="noopener">MANGA Plus by Shueisha</a>.</p>
+    <div class="stats" role="list" aria-label="Statistik arsip">
+      <div role="listitem"><strong data-count="10">0</strong><span>chapter terarsip</span></div>
+      <div role="listitem"><strong data-count="1201">0</strong><span>chapter terakhir</span></div>
+      <div role="listitem"><strong data-count="6">0</strong><span>kru pembangun</span></div>
+      <div role="listitem"><strong data-count="18">0</strong><span>detik motion graphic</span></div>
+    </div>
     <div class="hero-actions">
       <p class="alarm-line">Chapter berikutnya: <strong>1202</strong> — terjadwal 20 Des 2026 (digital).</p>
       <button id="alarm" type="button" class="btn btn-gold">Aktifkan alarm Chapter 1202</button>
@@ -31,7 +77,19 @@
   </div>
 </header>
 
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track"></div></div>
+
 <main>
+  <section class="glass reveal video-section" aria-label="Video motion graphic">
+    <p class="eyebrow">Motion graphic orisinal kru</p>
+    <h2>Arsip dalam 18 Detik</h2>
+    <div class="video-wrap">
+      <video id="motion" src="motion.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <button id="sound" type="button" class="btn btn-gold sound-btn" aria-pressed="false">🔊 Suara</button>
+    </div>
+    <p class="note">Video dibuat kru sendiri (grafis + musik synth orisinal, tanpa aset resmi). Putar otomatis tanpa suara; tap Suara untuk musiknya.</p>
+  </section>
+
   <section aria-label="Daftar chapter">
     <div class="toolbar">
       <h2>Daftar Chapter</h2>
@@ -69,7 +127,7 @@
       <li><strong>Franky</strong> — Python: database + tools generator</li>
       <li><strong>Usopp</strong> — JavaScript: interaksi + alarm rilis</li>
       <li><strong>Chopper</strong> — CSS + cek kesehatan data</li>
-      <li><strong>Zoro</strong> — perakitan, upgrade UI/UX v2, verifikasi, rilis</li>
+      <li><strong>Zoro</strong> — perakitan, upgrade UI/UX v2–v3, video motion graphic, verifikasi, rilis</li>
     </ul>
   </section>
 </main>
