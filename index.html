@@ -1,46 +1,67 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arsip One Piece — 10 Chapter Terakhir</title>
 <meta name="description" content="Arsip fan pribadi kru Sunny-go: metadata dan ringkasan orisinal 10 chapter terakhir One Piece (1192–1201), tanpa panel atau aset resmi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23075e54'/%3E%3Cpath d='M14 42c6-5 12 3 18-2s12 3 18-2' stroke='%23ffe9a8' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='7' fill='%23ffe9a8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("op-arsip-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 <header class="hero">
-  <p class="eyebrow">Sunny-go · Project bersama kru</p>
-  <h1>Arsip One Piece</h1>
-  <p class="sub">10 chapter terakhir · Arc Elbaph · versi komik (arsip chapter)</p>
-  <p class="note">Hanya metadata + ringkasan orisinal buatan kru. Tanpa panel, dialog, sampul, atau aset resmi.
-  Baca resmi di <a href="https://mangaplus.shueisha.co.jp/titles/100020" target="_blank" rel="noopener">MANGA Plus by Shueisha</a>.</p>
-  <p class="alarm-line">Chapter berikutnya: <strong>1202</strong> — terjadwal 20 Des 2026 (digital).
-  <button id="alarm" type="button">Aktifkan alarm Chapter 1202</button></p>
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow">Sunny-go · Project bersama kru · UI/UX v2</p>
+    <h1>Arsip<br><span>One Piece</span></h1>
+    <p class="sub"><span class="badge">Arc Elbaph</span> 10 chapter terakhir · versi komik (arsip chapter)</p>
+    <p class="note">Hanya metadata + ringkasan orisinal buatan kru. Tanpa panel, dialog, sampul, atau aset resmi.
+    Baca resmi di <a href="https://mangaplus.shueisha.co.jp/titles/100020" target="_blank" rel="noopener">MANGA Plus by Shueisha</a>.</p>
+    <div class="hero-actions">
+      <p class="alarm-line">Chapter berikutnya: <strong>1202</strong> — terjadwal 20 Des 2026 (digital).</p>
+      <button id="alarm" type="button" class="btn btn-gold">Aktifkan alarm Chapter 1202</button>
+      <button id="theme" type="button" class="btn btn-ghost" aria-pressed="false">Mode terang</button>
+    </div>
+    <div class="read-progress" role="status">
+      <span id="read-count">0/10 dibaca</span>
+      <span class="track" aria-hidden="true"><span id="read-fill"></span></span>
+    </div>
+  </div>
 </header>
 
 <main>
   <section aria-label="Daftar chapter">
-    <h2>Daftar Chapter</h2>
-    <ol id="chapters" class="grid"></ol>
+    <div class="toolbar">
+      <h2>Daftar Chapter</h2>
+      <label class="search">Cari
+        <input id="search" type="search" placeholder="nomor / judul…" autocomplete="off">
+      </label>
+      <button id="sort" type="button" class="btn btn-ghost" aria-pressed="false">Urut: terbaru dulu</button>
+    </div>
+    <ol id="chapters" class="grid" aria-live="polite"></ol>
+    <p id="empty" class="error" hidden>Tidak ada chapter yang cocok dengan pencarian.</p>
     <p id="load-error" class="error" hidden>Data belum termuat. Buka lewat server lokal / GitHub Pages, atau periksa data.json.</p>
   </section>
 
-  <section id="detail-panel" aria-live="polite">
+  <section id="detail-panel" class="glass" aria-live="polite">
+    <p class="eyebrow">Detail chapter</p>
     <h2 id="title">Pilih chapter</h2>
     <p id="meta" class="meta"></p>
     <p id="detail">Klik kartu chapter untuk melihat ringkasan orisinalnya.</p>
-    <p><a id="official" href="https://mangaplus.shueisha.co.jp/titles/100020" target="_blank" rel="noopener">Baca resmi di MANGA Plus</a>
-    · <button id="mark-read" type="button">Tandai sudah dibaca</button></p>
+    <p class="detail-actions"><a id="official" class="btn btn-gold" href="https://mangaplus.shueisha.co.jp/titles/100020" target="_blank" rel="noopener">Baca resmi di MANGA Plus</a>
+    <button id="mark-read" type="button" class="btn btn-ghost">Tandai sudah dibaca</button></p>
   </section>
 
-  <section>
+  <section class="glass reveal">
     <h2>Versi Film / Episode</h2>
     <p><strong>Menyusul setelah versi komik.</strong> Belum ada episode anime terverifikasi yang mengadaptasi
     chapter 1192–1201 per 19 Des 2026. Daftar episode rilis terkait akan ditambah hanya setelah terverifikasi
     dari sumber resmi — kru tidak mengarang tanggal.</p>
   </section>
 
-  <section>
+  <section class="glass reveal">
     <h2>Tim Kru</h2>
     <ul class="crew">
       <li><strong>Luffy</strong> — arah, struktur HTML, keputusan</li>
@@ -48,15 +69,15 @@
       <li><strong>Franky</strong> — Python: database + tools generator</li>
       <li><strong>Usopp</strong> — JavaScript: interaksi + alarm rilis</li>
       <li><strong>Chopper</strong> — CSS + cek kesehatan data</li>
-      <li><strong>Zoro</strong> — perakitan, verifikasi, rilis</li>
+      <li><strong>Zoro</strong> — perakitan, upgrade UI/UX v2, verifikasi, rilis</li>
     </ul>
   </section>
 </main>
 
 <footer>
   <p>Arsip fan pribadi, bukan situs resmi. One Piece © Eiichiro Oda / Shueisha.
-  Tanggal = rilis digital internasional; diperiksa 19 Des 2026.</p>
+  Tanggal = rilis digital internasional; diperiksa 19 Des 2026. Navigasi keyboard: ← → pindah chapter, / fokus cari.</p>
 </footer>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

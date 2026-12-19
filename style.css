@@ -1,62 +1,124 @@
-/* Arsip One Piece — desain orisinal kru Sunny-go. Kartu chapter: setoran Chopper. */
-:root { color-scheme: light; }
-* { box-sizing: border-box; }
-body {
-  margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #17202a; background: #f4f1e8; line-height: 1.6;
+/* Arsip One Piece UI/UX v2 — desain orisinal kru Sunny-go.
+   Kartu chapter: setoran Chopper, di-upgrade Zoro (motion epic, glass, oklch).
+   Teknologi: @layer, container queries, :has, oklch, scroll-driven animations,
+   View Transitions. Ringan untuk HP kentang; hormat prefers-reduced-motion. */
+@layer base, layout, components, motion;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg: oklch(16% .04 210); --bg2: oklch(22% .06 200);
+    --ink: oklch(94% .02 95); --muted: oklch(78% .03 210);
+    --accent: oklch(72% .14 175); --gold: oklch(86% .13 92);
+    --card: oklch(100% 0 0 / .07); --line: oklch(100% 0 0 / .16);
+    --shadow: 0 18px 40px oklch(0% 0 0 / .45);
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+    --bg: oklch(96% .02 95); --bg2: oklch(92% .04 180);
+    --ink: oklch(22% .03 220); --muted: oklch(40% .04 220);
+    --accent: oklch(42% .11 180); --gold: oklch(55% .13 75);
+    --card: oklch(100% 0 0 / .65); --line: oklch(30% .04 220 / .18);
+    --shadow: 0 14px 32px oklch(30% .05 220 / .18);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink); line-height: 1.6; min-height: 100dvh;
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, oklch(55% .16 175 / .35), transparent 60%),
+      radial-gradient(50rem 26rem at -10% 30%, oklch(60% .15 85 / .22), transparent 60%),
+      linear-gradient(160deg, var(--bg), var(--bg2));
+    background-attachment: fixed;
+  }
+  a { color: var(--gold); }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: .4rem; }
 }
-.hero {
-  background: linear-gradient(135deg, #0b3b4f, #075e54); color: #fff;
-  padding: 2rem 1rem 1.5rem;
+
+@layer layout {
+  main, footer { max-width: 68rem; margin: 0 auto; padding: 1rem; container-type: inline-size; }
+  .progress { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 50; background: transparent; }
+  .progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--gold)); }
+  .hero { position: relative; overflow: hidden; padding: clamp(2.2rem, 8vw, 4.5rem) 1rem 2.2rem; }
+  #waves { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+  .hero-inner { position: relative; max-width: 68rem; margin: 0 auto; }
+  .hero h1 { margin: .1em 0; font-size: clamp(2.8rem, 11vw, 5.6rem); line-height: .95; letter-spacing: -.02em; font-weight: 900; }
+  .hero h1 span { background: linear-gradient(92deg, var(--gold), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; color: var(--muted); margin: 0; font-weight: 700; }
+  .sub { font-weight: 700; font-size: clamp(1rem, 3vw, 1.25rem); }
+  .badge { background: var(--accent); color: oklch(16% .04 210); padding: .12em .6em; border-radius: 999px; font-size: .82em; }
+  html[data-theme="light"] .badge { color: #fff; }
+  .note { max-width: 46rem; color: var(--muted); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .alarm-line { margin: 0; }
+  .read-progress { display: flex; gap: .8rem; align-items: center; margin-top: 1.1rem; max-width: 26rem; font-weight: 700; }
+  .track { flex: 1; height: .55rem; border-radius: 999px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+  #read-fill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width .6s cubic-bezier(.2,.9,.2,1); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: .7rem; align-items: end; justify-content: space-between; }
+  .toolbar h2 { margin: .4rem 0; font-size: clamp(1.5rem, 5vw, 2.2rem); }
+  .search { display: grid; gap: .2rem; font-weight: 700; font-size: .85rem; color: var(--muted); }
+  .search input { font: inherit; padding: .5rem .8rem; border-radius: .7rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); min-width: min(16rem, 70vw); backdrop-filter: blur(8px); }
+  .grid { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .85rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+  @container (max-width: 34rem) { .grid { grid-template-columns: 1fr; } }
+  footer { color: var(--muted); font-size: .9rem; }
 }
-.hero h1 { margin: .2rem 0; font-size: 2rem; }
-.hero a { color: #ffe9a8; }
-.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; opacity: .85; margin: 0; }
-.sub { font-weight: 600; margin: .2rem 0; }
-.note, .alarm-line { max-width: 46rem; }
-main { max-width: 64rem; margin: 0 auto; padding: 1rem; }
-.grid {
-  list-style: none; padding: 0; margin: 0;
-  display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+
+@layer components {
+  .btn { font: inherit; font-weight: 700; cursor: pointer; border-radius: 999px; padding: .5rem 1.1rem; border: 1px solid var(--line); text-decoration: none; display: inline-block; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn-gold { background: linear-gradient(92deg, var(--gold), var(--accent)); color: oklch(18% .04 210); border-color: transparent; }
+  .btn-ghost { background: var(--card); color: var(--ink); backdrop-filter: blur(8px); }
+  .glass { background: var(--card); border: 1px solid var(--line); border-radius: 1.1rem; padding: 1.1rem 1.3rem; margin-top: 1.4rem; backdrop-filter: blur(14px) saturate(1.3); box-shadow: var(--shadow); }
+  /* Kartu chapter setoran Chopper, di-upgrade: glass + tilt 3D + stagger */
+  .chapter-card {
+    box-sizing: border-box; width: 100%; height: 100%; padding: 1rem; text-align: left;
+    color: var(--ink); background: var(--card); border: 1px solid var(--line);
+    border-radius: 1rem; line-height: 1.55; overflow-wrap: anywhere; font: inherit; cursor: pointer;
+    backdrop-filter: blur(10px); transform-style: preserve-3d; will-change: transform;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .chapter-card:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+  .chapter-card[aria-current="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), var(--shadow); }
+  .chapter-card .num { font-weight: 900; font-size: 1.15rem; color: var(--accent); display: block; transform: translateZ(24px); }
+  .chapter-card .ttl { font-weight: 650; display: block; transform: translateZ(14px); }
+  .chapter-card .date { display: block; font-size: .88rem; color: var(--muted); }
+  .chapter-card.read { opacity: .68; }
+  .chapter-card.read .num::after { content: " ✓ dibaca"; font-size: .78rem; color: var(--gold); }
+  .skeleton { min-height: 7.5rem; border-radius: 1rem; border: 1px solid var(--line);
+    background: linear-gradient(100deg, var(--card) 40%, oklch(100% 0 0 / .22) 50%, var(--card) 60%);
+    background-size: 220% 100%; animation: shimmer 1.2s linear infinite; }
+  #detail-panel h2 { font-size: clamp(1.6rem, 5.5vw, 2.4rem); margin: .2rem 0; line-height: 1.15; }
+  #detail { font-size: 1.06rem; max-width: 62ch; }
+  .meta { color: var(--muted); font-weight: 650; }
+  .detail-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .error { color: oklch(72% .19 25); font-weight: 700; }
+  .crew { padding-left: 1.2rem; } .crew li { margin: .3rem 0; }
+  section:has(.chapter-card[aria-current="true"]) h2::after { content: " ⚓"; }
 }
-button {
-  font: inherit; cursor: pointer; border-radius: .5rem;
-  border: 1px solid #075e54; background: #fff; color: #075e54; padding: .35rem .8rem;
+
+@layer motion {
+  @keyframes rise { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes shimmer { to { background-position: -120% 0; } }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .hero-inner > * { animation: heroIn .8s cubic-bezier(.2,.9,.2,1) both; }
+  .hero-inner > *:nth-child(2) { animation-delay: .08s; } .hero-inner > *:nth-child(3) { animation-delay: .16s; }
+  .hero-inner > *:nth-child(4) { animation-delay: .24s; } .hero-inner > *:nth-child(5) { animation-delay: .32s; }
+  .hero-inner > *:nth-child(6) { animation-delay: .4s; }
+  .grid li { animation: rise .65s cubic-bezier(.2,.9,.2,1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.9,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @supports (animation-timeline: scroll()) {
+    .progress span { animation: grow linear both; animation-timeline: scroll(root); }
+    @keyframes grow { from { width: 0; } to { width: 100%; } }
+  }
+  ::view-transition-old(root) { animation: vtOut .28s ease both; }
+  ::view-transition-new(root) { animation: vtIn .38s cubic-bezier(.2,.9,.2,1) both; }
+  @keyframes vtOut { to { opacity: 0; transform: translateX(-14px); } }
+  @keyframes vtIn { from { opacity: 0; transform: translateX(22px); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
 }
-button:hover { background: #e6f2ef; }
-.chapter-card {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 1rem;
-  color: #17202a;
-  background: #fff;
-  border: 1px solid #52616b;
-  border-radius: 0.75rem;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-  text-align: left;
-}
-.chapter-card a {
-  color: #075e54;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-.chapter-card :focus-visible {
-  outline: 3px solid #075e54;
-  outline-offset: 3px;
-}
-@media (min-width: 40rem) {
-  .chapter-card { padding: 1.25rem; }
-}
-.chapter-card .num { font-weight: 800; color: #075e54; }
-.chapter-card .date { display: block; font-size: .9rem; color: #43525c; }
-.chapter-card.read { opacity: .65; }
-.chapter-card.read .num::after { content: " ✓ dibaca"; font-size: .8rem; }
-#detail-panel {
-  background: #fff; border: 1px solid #52616b; border-radius: .75rem;
-  padding: 1rem 1.25rem; margin-top: 1.5rem;
-}
-.meta { color: #43525c; font-size: .95rem; }
-.error { color: #8b1a1a; font-weight: 600; }
-.crew li { margin: .25rem 0; }
-footer { max-width: 64rem; margin: 0 auto; padding: 1rem; color: #43525c; font-size: .9rem; }
