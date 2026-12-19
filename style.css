@@ -1,0 +1,62 @@
+/* Arsip One Piece — desain orisinal kru Sunny-go. Kartu chapter: setoran Chopper. */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #17202a; background: #f4f1e8; line-height: 1.6;
+}
+.hero {
+  background: linear-gradient(135deg, #0b3b4f, #075e54); color: #fff;
+  padding: 2rem 1rem 1.5rem;
+}
+.hero h1 { margin: .2rem 0; font-size: 2rem; }
+.hero a { color: #ffe9a8; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; opacity: .85; margin: 0; }
+.sub { font-weight: 600; margin: .2rem 0; }
+.note, .alarm-line { max-width: 46rem; }
+main { max-width: 64rem; margin: 0 auto; padding: 1rem; }
+.grid {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+button {
+  font: inherit; cursor: pointer; border-radius: .5rem;
+  border: 1px solid #075e54; background: #fff; color: #075e54; padding: .35rem .8rem;
+}
+button:hover { background: #e6f2ef; }
+.chapter-card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1rem;
+  color: #17202a;
+  background: #fff;
+  border: 1px solid #52616b;
+  border-radius: 0.75rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.chapter-card a {
+  color: #075e54;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.chapter-card :focus-visible {
+  outline: 3px solid #075e54;
+  outline-offset: 3px;
+}
+@media (min-width: 40rem) {
+  .chapter-card { padding: 1.25rem; }
+}
+.chapter-card .num { font-weight: 800; color: #075e54; }
+.chapter-card .date { display: block; font-size: .9rem; color: #43525c; }
+.chapter-card.read { opacity: .65; }
+.chapter-card.read .num::after { content: " ✓ dibaca"; font-size: .8rem; }
+#detail-panel {
+  background: #fff; border: 1px solid #52616b; border-radius: .75rem;
+  padding: 1rem 1.25rem; margin-top: 1.5rem;
+}
+.meta { color: #43525c; font-size: .95rem; }
+.error { color: #8b1a1a; font-weight: 600; }
+.crew li { margin: .25rem 0; }
+footer { max-width: 64rem; margin: 0 auto; padding: 1rem; color: #43525c; font-size: .9rem; }
